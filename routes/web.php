@@ -19,6 +19,7 @@ Route::delete('/cart/{id}', [\App\Http\Controllers\CartController::class, 'remov
 
 Route::get('/checkout', [\App\Http\Controllers\OrderController::class, 'checkout'])->name('checkout')->middleware('auth');
 Route::post('/order', [\App\Http\Controllers\OrderController::class, 'store'])->name('order.store')->middleware('auth');
+Route::get('/orders', [\App\Http\Controllers\OrderController::class, 'index'])->name('orders.index')->middleware('auth');
 Route::get('/order/{id}', [\App\Http\Controllers\OrderController::class, 'show'])->name('order.show')->middleware('auth');
 
 Route::get('/dashboard', function () {

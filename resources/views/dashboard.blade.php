@@ -89,7 +89,7 @@
                     <div class="medical-card p-0 overflow-hidden">
                         <div class="p-8 border-b border-slate-50 flex justify-between items-center">
                             <h3 class="text-xl font-bold text-slate-900">Recent Orders</h3>
-                            <button class="text-sm font-bold text-blue-600">History &rarr;</button>
+                            <a href="{{ route('orders.index') }}" class="text-sm font-bold text-blue-600">History &rarr;</a>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left">

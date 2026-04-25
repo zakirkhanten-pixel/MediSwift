@@ -144,4 +144,14 @@ class OrderController extends Controller
 
         return view('orders.show', compact('order'));
     }
+
+    public function index()
+    {
+        $orders = \App\Models\Order::with('pharmacy')
+            ->where('customer_id', \Illuminate\Support\Facades\Auth::id())
+            ->latest()
+            ->paginate(10);
+
+        return view('orders.index', compact('orders'));
+    }
 }
