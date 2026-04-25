@@ -22,9 +22,7 @@ Route::post('/order', [\App\Http\Controllers\OrderController::class, 'store'])->
 Route::get('/orders', [\App\Http\Controllers\OrderController::class, 'index'])->name('orders.index')->middleware('auth');
 Route::get('/order/{id}', [\App\Http\Controllers\OrderController::class, 'show'])->name('order.show')->middleware('auth');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

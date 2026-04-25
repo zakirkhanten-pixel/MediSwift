@@ -19,16 +19,11 @@
             </div>
 
             <!-- Stats Grid -->
-            @php
-                $orderCount = Auth::user()->orders()->count();
-                $pendingCount = Auth::user()->orders()->where('order_status', 'pending')->count();
-                $deliveredCount = Auth::user()->orders()->where('order_status', 'delivered')->count();
-            @endphp
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
                 <div class="stat-card">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Orders</p>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">{{ $isPharmacy ? 'Pharmacy Orders' : 'Total Orders' }}</p>
                             <h3 class="text-3xl font-black text-slate-900">{{ $orderCount }}</h3>
                         </div>
                         <div class="stat-icon bg-blue-50 text-blue-600">
@@ -36,7 +31,7 @@
                         </div>
                     </div>
                     <div class="mt-4 flex items-center gap-2 text-xs font-bold text-blue-600">
-                        <span>All time history</span>
+                        <span>{{ $isPharmacy ? 'Incoming requests' : 'All time history' }}</span>
                     </div>
                 </div>
 
@@ -51,7 +46,7 @@
                         </div>
                     </div>
                     <div class="mt-4 flex items-center gap-2 text-xs font-bold text-orange-600">
-                        <span>Awaiting confirmation</span>
+                        <span>{{ $isPharmacy ? 'Action required' : 'Awaiting confirmation' }}</span>
                     </div>
                 </div>
 
@@ -89,28 +84,29 @@
                     <div class="medical-card p-0 overflow-hidden">
                         <div class="p-8 border-b border-slate-50 flex justify-between items-center">
                             <h3 class="text-xl font-bold text-slate-900">Recent Orders</h3>
-                            <a href="{{ route('orders.index') }}" class="text-sm font-bold text-blue-600">History &rarr;</a>
+                            @if(!$isPharmacy)
+                                <a href="{{ route('orders.index') }}" class="text-sm font-bold text-blue-600">History &rarr;</a>
+                            @else
+                                <a href="{{ route('pharmacy.orders.index') }}" class="text-sm font-bold text-blue-600">All Orders &rarr;</a>
+                            @endif
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left">
                                 <thead>
                                     <tr class="text-xs font-bold text-slate-400 uppercase tracking-widest bg-slate-50/50">
                                         <th class="px-8 py-4">Order ID</th>
-                                        <th class="px-8 py-4">Pharmacy</th>
+                                        <th class="px-8 py-4">{{ $isPharmacy ? 'Customer' : 'Pharmacy' }}</th>
                                         <th class="px-8 py-4">Total</th>
                                         <th class="px-8 py-4">Status</th>
                                         <th class="px-8 py-4 text-right">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-50">
-                                    @php
-                                        $recentOrders = Auth::user()->orders()->with('pharmacy')->latest()->limit(5)->get();
-                                    @endphp
                                     @forelse($recentOrders as $order)
                                         <tr class="hover:bg-slate-50/80 transition duration-200">
                                             <td class="px-8 py-6 font-bold text-slate-900">{{ $order->order_number }}</td>
                                             <td class="px-8 py-6">
-                                                <div class="font-medium text-slate-700">{{ $order->pharmacy->name }}</div>
+                                                <div class="font-medium text-slate-700">{{ $isPharmacy ? $order->customer->name : $order->pharmacy->pharmacy_name }}</div>
                                                 <div class="text-xs text-slate-400 font-medium">{{ $order->created_at->format('M d, Y') }}</div>
                                             </td>
                                             <td class="px-8 py-6 font-black text-slate-900">Rs. {{ number_format($order->grand_total) }}</td>
@@ -123,9 +119,15 @@
                                                 </span>
                                             </td>
                                             <td class="px-8 py-6 text-right">
-                                                <a href="{{ route('order.show', $order->id) }}" class="p-2 hover:bg-slate-100 rounded-lg transition inline-block">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-                                                </a>
+                                                @if($isPharmacy)
+                                                    <a href="{{ route('pharmacy.orders.show', $order->id) }}" class="p-2 hover:bg-slate-100 rounded-lg transition inline-block">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                                    </a>
+                                                @else
+                                                    <a href="{{ route('order.show', $order->id) }}" class="p-2 hover:bg-slate-100 rounded-lg transition inline-block">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                                    </a>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
