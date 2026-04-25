@@ -1,0 +1,221 @@
+:root {
+    --primary: #0066FF;
+    --primary-soft: #eef5ff;
+    --secondary: #00D094;
+    --secondary-soft: #e5fbf4;
+    --accent: #FF8A00;
+    --dark: #0F172A;
+    --dark-muted: #64748B;
+    --bg-light: #F8FAFC;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow-premium: 0 20px 40px -15px rgba(0, 102, 255, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.04);
+    --card-radius: 24px;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--dark);
+    font-family: 'Outfit', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+/* Premium Medical Cards */
+.medical-card {
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: var(--shadow-premium);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.medical-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -12px rgba(0, 102, 255, 0.12), 0 18px 36px -18px rgba(0, 0, 0, 0.08);
+}
+
+/* Professional Buttons */
+.btn-medical {
+    background: linear-gradient(135deg, #0066FF 0%, #0052CC 100%);
+    color: #fff !important;
+    border-radius: 14px;
+    padding: 12px 28px;
+    font-weight: 600;
+    box-shadow: 0 10px 20px -5px rgba(0, 102, 255, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-medical:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 25px -5px rgba(0, 102, 255, 0.4);
+}
+
+.btn-medical-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary-soft);
+    border-radius: 14px;
+    padding: 10px 26px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-medical-outline:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+/* Hero Section */
+.hero-section {
+    background: radial-gradient(circle at top right, #eef5ff 0%, #f8fafc 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 120px 0 80px;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Search Bar */
+.search-bar-container {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.search-bar-container input {
+    font-weight: 500;
+}
+
+/* Product Cards */
+.product-card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover {
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.12);
+}
+
+.product-image-container {
+    background: #F1F5F9;
+    border-radius: 20px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image-container img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-image-container img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* Admin Sidebar Look (for Dribbble Dashboards) */
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #F1F5F9;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar-item {
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin: 4px 16px;
+    color: var(--dark-muted);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.sidebar-item.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.sidebar-item:hover:not(.active) {
+    background: #F8FAFC;
+    color: var(--dark);
+}
+
+/* Section Title with Underline */
+.section-title {
+    font-weight: 800;
+    font-size: 2.5rem;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+    color: var(--dark-muted);
+    font-size: 1.125rem;
+}
+
+/* Dashboard Stats */
+.stat-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
